@@ -122,7 +122,7 @@ button.addEventListener("click", () => {
 
   tl.to(deliveredText, {
     clipPath: "inset(0 0% 0 0)",
-    duration: 4.5,
+    duration: 10,
     ease: "power1.inOut"
   });
 
