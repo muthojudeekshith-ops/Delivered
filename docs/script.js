@@ -1,200 +1,110 @@
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+const button = document.getElementById("startButton");
+const roadScene = document.getElementById("roadScene");
+const road = document.querySelector(".road");
+const truck = document.getElementById("truck");
+const packageBox = document.getElementById("package");
+const finalMessage = document.getElementById("finalMessage");
 
-html, body {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  font-family: Arial, sans-serif;
-  background: #fff;
-}
+let started = false;
 
-.scene {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
-  background: #fff;
-}
+button.addEventListener("click", () => {
 
-/* INITIAL BUTTON */
+  if (started) return;
+  started = true;
 
-.truck-button {
-  position: absolute;
-  z-index: 10;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 175px;
-  padding: 15px 20px;
-  border: none;
-  border-radius: 14px;
-  background: #2B3044;
-  color: white;
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background .3s;
-}
+  const timeline = gsap.timeline();
 
-.truck-button:active {
-  background: #6D58FF;
-}
+  // 1. Button falls out of the screen
+  timeline.to(button, {
+    y: window.innerHeight + 200,
+    rotation: 18,
+    duration: 0.8,
+    ease: "power3.in"
+  });
 
-.truck-button.fall {
-  pointer-events: none;
-}
+  // 2. Road scene appears
+  timeline.set(roadScene, {
+    visibility: "visible"
+  });
 
-/* ROAD SCENE */
+  timeline.to(roadScene, {
+    opacity: 1,
+    duration: 0.5
+  });
 
-.road-scene {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  visibility: hidden;
-  perspective: 700px;
-}
+  timeline.to(road, {
+    bottom: "-20%",
+    duration: 1.8,
+    ease: "power2.out"
+  }, "<");
 
-.road {
-  position: absolute;
-  width: 100%;
-  height: 120%;
-  left: 0;
-  bottom: -100%;
-  background: #303039;
-  transform-origin: bottom center;
-  transform: rotateX(72deg);
-  border-left: 5px solid #e6d8bb;
-  border-right: 5px solid #e6d8bb;
-  overflow: hidden;
-}
+  // 3. Truck appears from far away
+  timeline.to(truck, {
+    opacity: 1,
+    scale: 0.35,
+    y: -40,
+    duration: 1.5,
+    ease: "power2.out"
+  });
 
-.road-line {
-  position: absolute;
-  width: 8px;
-  height: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: repeating-linear-gradient(
-    to bottom,
-    #fff 0px,
-    #fff 55px,
-    transparent 55px,
-    transparent 105px
-  );
-}
+  // 4. Truck approaches quickly
+  timeline.to(truck, {
+    scale: 2.5,
+    x: 70,
+    y: 30,
+    rotation: 8,
+    duration: 1.1,
+    ease: "power3.in"
+  });
 
-/* TRUCK */
+  // 5. Truck drifts
+  timeline.to(truck, {
+    x: -90,
+    rotation: -16,
+    duration: 0.45,
+    ease: "power2.out"
+  });
 
-.truck {
-  position: absolute;
-  z-index: 5;
-  width: 100px;
-  height: 58px;
-  left: 50%;
-  top: 58%;
-  transform: translate(-50%, -50%) scale(.12);
-  transform-origin: center;
-  opacity: 0;
-}
+  timeline.to(truck, {
+    x: 0,
+    rotation: 0,
+    duration: 0.45,
+    ease: "power2.out"
+  });
 
-.truck .wheel {
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  bottom: 0;
-  left: 14px;
-  border-radius: 50%;
-  background: #2B3044;
-  box-shadow: 57px 0 #2B3044;
-  border: 4px solid #646B8C;
-}
+  // 6. Package drops
+  timeline.to(packageBox, {
+    opacity: 1,
+    scale: 1,
+    duration: 0.2
+  });
 
-.truck .back {
-  position: absolute;
-  width: 62px;
-  height: 38px;
-  bottom: 12px;
-  left: 0;
-  border-radius: 3px;
-  background: linear-gradient(
-    90deg,
-    #362A89 0%,
-    #6D58FF 100%
-  );
-}
+  timeline.to(packageBox, {
+    y: 150,
+    rotation: 25,
+    duration: 0.65,
+    ease: "bounce.out"
+  });
 
-.truck .front {
-  position: absolute;
-  width: 38px;
-  height: 31px;
-  bottom: 12px;
-  left: 61px;
-  background: #A6ACCD;
-  clip-path: polygon(0 0, 70% 0, 100% 45%, 100% 100%, 0 100%);
-}
+  // 7. Truck moves away
+  timeline.to(truck, {
+    x: 500,
+    opacity: 0,
+    duration: 0.8,
+    ease: "power2.in"
+  });
 
-.truck .front::before {
-  content: "";
-  position: absolute;
-  width: 15px;
-  height: 12px;
-  top: 4px;
-  left: 12px;
-  background: #2B3044;
-  border-radius: 2px;
-}
+  // 8. Delivered reveal
+  timeline.set(finalMessage, {
+    visibility: "visible"
+  });
 
-.truck .box {
-  position: absolute;
-  width: 23px;
-  height: 23px;
-  left: 18px;
-  bottom: 50px;
-  background: #DCB97A;
-  border: 2px solid #B89B66;
-  opacity: 0;
-  transform: scale(.6);
-}
+  timeline.to(finalMessage, {
+    opacity: 1,
+    clipPath: "inset(0 0% 0 0)",
+    duration: 2,
+    ease: "power2.out"
+  });
 
-.truck .box::before {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 3px;
-  top: 8px;
-  background: #B89B66;
-}
-
-/* FINAL TEXT */
-
-.final-message {
-  position: absolute;
-  z-index: 20;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  color: #B51E60;
-  font-family: "Brush Script MT", cursive;
-  font-size: clamp(55px, 12vw, 110px);
-  white-space: nowrap;
-  opacity: 0;
-  visibility: hidden;
-  clip-path: inset(0 100% 0 0);
-}
-
-@media (max-width: 600px) {
-  .truck {
-    top: 58%;
-  }
-
-  .road {
-    border-left-width: 3px;
-    border-right-width: 3px;
-  }
-}
+});
