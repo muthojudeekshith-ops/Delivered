@@ -56,16 +56,19 @@ body {
 
 /* HOUSE */
 
+
+
 .house {
   position: absolute;
   z-index: 2;
 
-  width: clamp(175px, 28vw, 290px);
-  right: 7%;
-  bottom: 13%;
+  width: clamp(190px, 30vw, 300px);
+  left: 50%;
+  right: auto;
+  bottom: 17%;
 
   opacity: 0;
-  transform: translateY(35px) scale(.9);
+  transform: translate(-50%, 35px) scale(.9);
 }
 
 .house svg {
@@ -74,7 +77,10 @@ body {
   height: auto;
 }
 
+
+
 /* TRUCK */
+
 
 .truck {
   position: absolute;
