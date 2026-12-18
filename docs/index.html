@@ -4,40 +4,140 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A Little Delivery</title>
+  <title>A Special Delivery</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Great+Vibes&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <main class="scene">
 
-    <!-- Initial delivered button -->
+    <!-- Starting button -->
     <button class="truck-button" id="startButton">
-      <span class="default">Delivered by #MY-SHOP</span>
+      Delivered
     </button>
 
-    <!-- Road scene -->
-    <div class="road-scene" id="roadScene">
+    <!-- House -->
+    <div class="house" id="house">
 
-      <div class="road">
-        <div class="road-line"></div>
+      <svg viewBox="0 0 300 270" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Shadow -->
+        <ellipse cx="150" cy="251" rx="125" ry="12" fill="#e9e5e2"/>
+
+        <!-- House body -->
+        <path d="M48 112 L150 28 L252 112 V244 H48 Z"
+              fill="#f4e6d8"
+              stroke="#c7a995"
+              stroke-width="3"/>
+
+        <!-- Roof -->
+        <path d="M25 117 L150 14 L275 117 L259 131 L150 42 L41 131 Z"
+              fill="#795c55"
+              stroke="#60433e"
+              stroke-width="3"/>
+
+        <!-- Roof details -->
+        <path d="M49 113 L150 30 L251 113"
+              fill="none"
+              stroke="#a98272"
+              stroke-width="5"/>
+
+        <!-- Chimney -->
+        <path d="M204 65 V30 H231 V86"
+              fill="#c18c77"
+              stroke="#9e6d5c"
+              stroke-width="3"/>
+
+        <!-- Door -->
+        <rect x="123" y="157" width="55" height="87"
+              rx="3" fill="#9b6855"
+              stroke="#754b3c" stroke-width="3"/>
+
+        <circle cx="165" cy="201" r="3" fill="#f5d18b"/>
+
+        <!-- Left window -->
+        <rect x="66" y="137" width="42" height="43"
+              rx="2" fill="#b8d5df"
+              stroke="#a98272" stroke-width="4"/>
+
+        <path d="M87 137 V180 M66 158 H108"
+              stroke="#f8f1e9" stroke-width="4"/>
+
+        <!-- Right window -->
+        <rect x="194" y="137" width="42" height="43"
+              rx="2" fill="#b8d5df"
+              stroke="#a98272" stroke-width="4"/>
+
+        <path d="M215 137 V180 M194 158 H236"
+              stroke="#f8f1e9" stroke-width="4"/>
+
+        <!-- Window glow -->
+        <rect x="70" y="141" width="34" height="35"
+              fill="#f8e5ae" opacity=".2"/>
+
+        <rect x="198" y="141" width="34" height="35"
+              fill="#f8e5ae" opacity=".2"/>
+
+        <!-- Steps -->
+        <rect x="112" y="242" width="77" height="8"
+              fill="#d3b9a6"/>
+        <rect x="105" y="250" width="91" height="6"
+              fill="#c3a38e"/>
+
+        <!-- Flowers -->
+        <g fill="#d98da5">
+          <circle cx="37" cy="225" r="5"/>
+          <circle cx="48" cy="215" r="5"/>
+          <circle cx="58" cy="227" r="5"/>
+          <circle cx="265" cy="222" r="5"/>
+          <circle cx="254" cy="212" r="5"/>
+          <circle cx="245" cy="225" r="5"/>
+        </g>
+
+        <g fill="#779a71">
+          <path d="M37 230 Q20 208 31 195 Q43 211 37 230"/>
+          <path d="M49 225 Q52 198 65 198 Q64 215 49 225"/>
+          <path d="M265 228 Q280 207 269 194 Q257 211 265 228"/>
+          <path d="M254 224 Q251 197 238 198 Q239 215 254 224"/>
+        </g>
+
+      </svg>
+
+    </div>
+
+    <!-- Delivery truck -->
+    <div class="truck" id="truck">
+
+      <div class="truck-wheel wheel-one"></div>
+      <div class="truck-wheel wheel-two"></div>
+
+      <div class="truck-back">
+        <div class="truck-design">SPECIAL<br>DELIVERY ♡</div>
       </div>
 
-      <!-- Original truck design -->
-      <div class="truck" id="truck">
-        <div class="wheel"></div>
-        <div class="back"></div>
-        <div class="front"></div>
-        <div class="box" id="package"></div>
+      <div class="truck-front">
+        <div class="truck-window"></div>
+        <div class="truck-light"></div>
       </div>
 
     </div>
 
+    <!-- Package -->
+    <div class="parcel" id="parcel">
+      <div class="parcel-ribbon"></div>
+      <div class="parcel-bow">♡</div>
+    </div>
+
     <!-- Final message -->
     <div class="final-message" id="finalMessage">
-      Delivered
-      Date:- 
+      <div class="delivered-text">Delivered</div>
+      <p>19 December 2026</p>
     </div>
 
   </main>
