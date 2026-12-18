@@ -17,12 +17,16 @@ button.addEventListener("click", () => {
   const sceneWidth = window.innerWidth;
   const sceneHeight = window.innerHeight;
 
-  // Truck stopping position
-  const truckStop = sceneWidth * 0.43;
+  // Truck stops to the left of the centred house
+  const truckStop = (sceneWidth / 2) - 245;
+
+  // Package lands directly in front of the house
+  const packageX = (sceneWidth / 2) - 23;
+  const packageGround = sceneHeight * 0.78;
 
   const tl = gsap.timeline();
 
-  // 1. Button drops out of the screen
+  // 1. Button falls out of frame
 
   tl.to(button, {
     y: sceneHeight + 150,
@@ -31,13 +35,13 @@ button.addEventListener("click", () => {
     ease: "power3.in"
   });
 
-  // 2. House appears
+  // 2. House appears in the centre
 
   tl.to(house, {
     opacity: 1,
     y: 0,
     scale: 1,
-    duration: 1.1,
+    duration: 1.3,
     ease: "power2.out"
   });
 
@@ -51,14 +55,14 @@ button.addEventListener("click", () => {
 
   tl.to(truck, {
     x: truckStop,
-    duration: 2.1,
+    duration: 2.3,
     ease: "power2.out"
   });
 
-  // 4. Truck slows down
+  // 4. Truck stops
 
   tl.to(truck, {
-    x: truckStop - 12,
+    x: truckStop - 8,
     rotation: -2,
     duration: 0.25,
     ease: "power2.out"
@@ -66,31 +70,31 @@ button.addEventListener("click", () => {
 
   tl.to(truck, {
     rotation: 0,
-    duration: 0.2
+    duration: 0.25
   });
 
-  // 5. Package appears and drops
+  // 5. Box drops in front of the house
 
   tl.set(parcel, {
-    x: truckStop + 38,
-    y: sceneHeight * 0.60,
+    x: packageX,
+    y: packageGround - 100,
     opacity: 1,
-    rotation: 0
+    rotation: -5
   });
 
   tl.to(parcel, {
-    y: sceneHeight * 0.60 + 105,
-    rotation: 12,
-    duration: 0.65,
+    y: packageGround,
+    rotation: 8,
+    duration: 0.9,
     ease: "bounce.out"
   });
 
-  // Small settling movement
+  // Box settles
 
   tl.to(parcel, {
-    y: sceneHeight * 0.60 + 100,
     rotation: 0,
-    duration: 0.18,
+    y: packageGround - 4,
+    duration: 0.3,
     ease: "power1.out"
   });
 
@@ -99,9 +103,9 @@ button.addEventListener("click", () => {
   tl.to(truck, {
     x: sceneWidth + 250,
     opacity: 0,
-    duration: 1.5,
+    duration: 1.8,
     ease: "power2.in"
-  }, "+=0.25");
+  }, "+=0.3");
 
   // 7. Delivered appears
 
@@ -111,24 +115,24 @@ button.addEventListener("click", () => {
 
   tl.to(finalMessage, {
     opacity: 1,
-    duration: 0.4
+    duration: 1
   });
 
-  // Letter reveal
+  // 8. Slow handwritten-style reveal
 
   tl.to(deliveredText, {
     clipPath: "inset(0 0% 0 0)",
-    duration: 2.2,
+    duration: 4.5,
     ease: "power1.inOut"
   });
 
-  // Date appears underneath
+  // 9. Date appears
 
   tl.to(dateText, {
     opacity: 1,
     y: 0,
-    duration: 1,
+    duration: 1.8,
     ease: "power2.out"
-  }, "-=0.5");
+  }, "-=0.3");
 
 });
