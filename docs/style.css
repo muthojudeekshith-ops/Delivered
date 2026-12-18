@@ -9,8 +9,11 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  font-family: Arial, sans-serif;
   background: #fff;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
 }
 
 .scene {
@@ -22,71 +25,53 @@ html, body {
   background: #fff;
 }
 
-/* INITIAL BUTTON */
+/* BUTTON */
 
 .truck-button {
   position: absolute;
-  z-index: 10;
+  z-index: 20;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
+
   width: 175px;
-  padding: 15px 20px;
+  padding: 15px;
+
   border: none;
   border-radius: 14px;
+
   background: #2B3044;
-  color: white;
-  font-size: 16px;
-  font-weight: 700;
+  color: #fff;
+
+  font-size: 15px;
+  font-weight: 600;
+
   cursor: pointer;
-  transition: background .3s;
+  -webkit-appearance: none;
 }
 
 .truck-button:active {
   background: #6D58FF;
 }
 
-.truck-button.fall {
-  pointer-events: none;
-}
+/* HOUSE */
 
-/* ROAD SCENE */
-
-.road-scene {
+.house {
   position: absolute;
-  inset: 0;
+  z-index: 2;
+
+  width: clamp(175px, 28vw, 290px);
+  right: 7%;
+  bottom: 13%;
+
   opacity: 0;
-  visibility: hidden;
-  perspective: 700px;
+  transform: translateY(35px) scale(.9);
 }
 
-.road {
-  position: absolute;
+.house svg {
+  display: block;
   width: 100%;
-  height: 120%;
-  left: 0;
-  bottom: -100%;
-  background: #303039;
-  transform-origin: bottom center;
-  transform: rotateX(72deg);
-  border-left: 5px solid #e6d8bb;
-  border-right: 5px solid #e6d8bb;
-  overflow: hidden;
-}
-
-.road-line {
-  position: absolute;
-  width: 8px;
-  height: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: repeating-linear-gradient(
-    to bottom,
-    #fff 0px,
-    #fff 55px,
-    transparent 55px,
-    transparent 105px
-  );
+  height: auto;
 }
 
 /* TRUCK */
@@ -94,107 +79,282 @@ html, body {
 .truck {
   position: absolute;
   z-index: 5;
-  width: 100px;
-  height: 58px;
-  left: 50%;
-  top: 58%;
-  transform: translate(-50%, -50%) scale(.12);
-  transform-origin: center;
-  opacity: 0;
-}
 
-.truck .wheel {
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  bottom: 0;
-  left: 14px;
-  border-radius: 50%;
-  background: #2B3044;
-  box-shadow: 57px 0 #2B3044;
-  border: 4px solid #646B8C;
-}
+  width: 190px;
+  height: 90px;
 
-.truck .back {
-  position: absolute;
-  width: 62px;
-  height: 38px;
-  bottom: 12px;
   left: 0;
-  border-radius: 3px;
+  bottom: 18%;
+
+  opacity: 0;
+  transform: translateX(-250px);
+}
+
+/* Truck cargo section */
+
+.truck-back {
+  position: absolute;
+
+  left: 0;
+  bottom: 17px;
+
+  width: 115px;
+  height: 65px;
+
   background: linear-gradient(
     90deg,
-    #362A89 0%,
-    #6D58FF 100%
+    #362A89,
+    #6D58FF
   );
+
+  border-radius: 5px 3px 2px 2px;
+
+  box-shadow:
+    inset 0 -6px rgba(0,0,0,.12),
+    inset 0 3px rgba(255,255,255,.18);
 }
 
-.truck .front {
-  position: absolute;
-  width: 38px;
-  height: 31px;
-  bottom: 12px;
-  left: 61px;
-  background: #A6ACCD;
-  clip-path: polygon(0 0, 70% 0, 100% 45%, 100% 100%, 0 100%);
-}
-
-.truck .front::before {
+.truck-back::after {
   content: "";
   position: absolute;
-  width: 15px;
-  height: 12px;
-  top: 4px;
-  left: 12px;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: #362A89;
+}
+
+.truck-design {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: bold;
+  line-height: 1.4;
+  letter-spacing: 1px;
+}
+
+/* Truck cabin */
+
+.truck-front {
+  position: absolute;
+
+  left: 112px;
+  bottom: 17px;
+
+  width: 76px;
+  height: 53px;
+
+  background: linear-gradient(
+    135deg,
+    #d6daea,
+    #9299ba
+  );
+
+  clip-path: polygon(
+    0 0,
+    65% 0,
+    100% 43%,
+    100% 100%,
+    0 100%
+  );
+
+  border-radius: 3px;
+}
+
+.truck-window {
+  position: absolute;
+  top: 6px;
+  right: 9px;
+
+  width: 35px;
+  height: 23px;
+
   background: #2B3044;
+
+  clip-path: polygon(
+    0 0,
+    63% 0,
+    100% 100%,
+    0 100%
+  );
+
+  border: 2px solid #fff;
+}
+
+.truck-light {
+  position: absolute;
+  right: 0;
+  bottom: 7px;
+
+  width: 7px;
+  height: 8px;
+
+  background: #fff1b5;
   border-radius: 2px;
 }
 
-.truck .box {
+/* Wheels */
+
+.truck-wheel {
   position: absolute;
-  width: 23px;
-  height: 23px;
-  left: 18px;
-  bottom: 50px;
-  background: #DCB97A;
-  border: 2px solid #B89B66;
-  opacity: 0;
-  transform: scale(.6);
+  z-index: 3;
+
+  width: 24px;
+  height: 24px;
+
+  bottom: 5px;
+
+  border-radius: 50%;
+
+  background: #2B3044;
+  border: 5px solid #646B8C;
+
+  box-shadow: inset 0 0 0 2px #fff;
 }
 
-.truck .box::before {
+.wheel-one {
+  left: 22px;
+}
+
+.wheel-two {
+  left: 139px;
+}
+
+/* PACKAGE */
+
+.parcel {
+  position: absolute;
+  z-index: 8;
+
+  left: 0;
+  top: 0;
+
+  width: 45px;
+  height: 42px;
+
+  opacity: 0;
+
+  background: linear-gradient(
+    135deg,
+    #e8c997,
+    #c79e66
+  );
+
+  border: 1px solid #ad8757;
+  border-radius: 3px;
+
+  box-shadow: 0 5px 12px rgba(0,0,0,.12);
+}
+
+.parcel-ribbon {
+  position: absolute;
+
+  left: 18px;
+  top: 0;
+
+  width: 8px;
+  height: 100%;
+
+  background: #c87994;
+}
+
+.parcel-ribbon::after {
   content: "";
   position: absolute;
-  width: 100%;
-  height: 3px;
-  top: 8px;
-  background: #B89B66;
+
+  left: -19px;
+  top: 13px;
+
+  width: 45px;
+  height: 7px;
+
+  background: #c87994;
 }
 
-/* FINAL TEXT */
+.parcel-bow {
+  position: absolute;
+  z-index: 2;
+
+  top: -13px;
+  left: 12px;
+
+  color: #b65b7d;
+  font-size: 19px;
+}
+
+/* FINAL MESSAGE */
 
 .final-message {
   position: absolute;
-  z-index: 20;
+  z-index: 15;
+
+  width: 100%;
   left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  color: #B51E60;
-  font-family: "Brush Script MT", cursive;
-  font-size: clamp(55px, 12vw, 110px);
-  white-space: nowrap;
+  top: 13%;
+
+  transform: translateX(-50%);
+
+  text-align: center;
+
   opacity: 0;
   visibility: hidden;
+}
+
+.delivered-text {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(65px, 12vw, 115px);
+
+  color: #B51E60;
+
   clip-path: inset(0 100% 0 0);
 }
 
+.final-message p {
+  margin-top: 5px;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  font-weight: 500;
+
+  letter-spacing: 4px;
+  color: #8b777d;
+
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+/* MOBILE */
+
 @media (max-width: 600px) {
-  .truck {
-    top: 58%;
+
+  .house {
+    width: 190px;
+    right: 2%;
+    bottom: 17%;
   }
 
-  .road {
-    border-left-width: 3px;
-    border-right-width: 3px;
+  .truck {
+    bottom: 22%;
+    transform: translateX(-230px) scale(.85);
+    transform-origin: bottom left;
   }
+
+  .final-message {
+    top: 12%;
+  }
+
+  .final-message p {
+    font-size: 13px;
+    letter-spacing: 3px;
+  }
+
 }
