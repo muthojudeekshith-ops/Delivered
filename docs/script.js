@@ -18,7 +18,7 @@ button.addEventListener("click", () => {
   const sceneHeight = window.innerHeight;
 
   // Truck stops to the left of the centred house
-  const truckStop = (sceneWidth / 2) - 300;
+  const truckStop = (sceneWidth / 2) - 200;
 
   // Package lands directly in front of the house
   const packageX = (sceneWidth / 2) - 23;
@@ -122,7 +122,7 @@ button.addEventListener("click", () => {
 
   tl.to(deliveredText, {
     clipPath: "inset(0 0% 0 0)",
-    duration: 6,
+    duration: 4.5,
     ease: "power1.inOut"
   });
 
