@@ -1,10 +1,11 @@
 
 const button = document.getElementById("startButton");
-const roadScene = document.getElementById("roadScene");
-const road = document.querySelector(".road");
+const house = document.getElementById("house");
 const truck = document.getElementById("truck");
-const packageBox = document.getElementById("package");
+const parcel = document.getElementById("parcel");
 const finalMessage = document.getElementById("finalMessage");
+const deliveredText = document.querySelector(".delivered-text");
+const dateText = document.querySelector(".final-message p");
 
 let started = false;
 
@@ -13,98 +14,121 @@ button.addEventListener("click", () => {
   if (started) return;
   started = true;
 
-  const timeline = gsap.timeline();
+  const sceneWidth = window.innerWidth;
+  const sceneHeight = window.innerHeight;
 
-  // 1. Button falls out of the screen
-  timeline.to(button, {
-    y: window.innerHeight + 200,
-    rotation: 18,
-    duration: 0.8,
+  // Truck stopping position
+  const truckStop = sceneWidth * 0.43;
+
+  const tl = gsap.timeline();
+
+  // 1. Button drops out of the screen
+
+  tl.to(button, {
+    y: sceneHeight + 150,
+    rotation: 15,
+    duration: 0.85,
     ease: "power3.in"
   });
 
-  // 2. Road scene appears
-  timeline.set(roadScene, {
-    visibility: "visible"
-  });
+  // 2. House appears
 
-  timeline.to(roadScene, {
+  tl.to(house, {
     opacity: 1,
-    duration: 0.5
-  });
-
-  timeline.to(road, {
-    bottom: "-20%",
-    duration: 1.8,
-    ease: "power2.out"
-  }, "<");
-
-  // 3. Truck appears from far away
-  timeline.to(truck, {
-    opacity: 1,
-    scale: 0.35,
-    y: -40,
-    duration: 1.5,
-    ease: "power2.out"
-  });
-
-  // 4. Truck approaches quickly
-  timeline.to(truck, {
-    scale: 2.5,
-    x: 70,
-    y: 30,
-    rotation: 8,
-    duration: 1.1,
-    ease: "power3.in"
-  });
-
-  // 5. Truck drifts
-  timeline.to(truck, {
-    x: -90,
-    rotation: -16,
-    duration: 0.45,
-    ease: "power2.out"
-  });
-
-  timeline.to(truck, {
-    x: 0,
-    rotation: 0,
-    duration: 0.45,
-    ease: "power2.out"
-  });
-
-  // 6. Package drops
-  timeline.to(packageBox, {
-    opacity: 1,
+    y: 0,
     scale: 1,
+    duration: 1.1,
+    ease: "power2.out"
+  });
+
+  // 3. Truck enters from the left
+
+  tl.set(truck, {
+    opacity: 1,
+    x: -250,
+    rotation: 0
+  });
+
+  tl.to(truck, {
+    x: truckStop,
+    duration: 2.1,
+    ease: "power2.out"
+  });
+
+  // 4. Truck slows down
+
+  tl.to(truck, {
+    x: truckStop - 12,
+    rotation: -2,
+    duration: 0.25,
+    ease: "power2.out"
+  });
+
+  tl.to(truck, {
+    rotation: 0,
     duration: 0.2
   });
 
-  timeline.to(packageBox, {
-    y: 150,
-    rotation: 25,
+  // 5. Package appears and drops
+
+  tl.set(parcel, {
+    x: truckStop + 38,
+    y: sceneHeight * 0.60,
+    opacity: 1,
+    rotation: 0
+  });
+
+  tl.to(parcel, {
+    y: sceneHeight * 0.60 + 105,
+    rotation: 12,
     duration: 0.65,
     ease: "bounce.out"
   });
 
-  // 7. Truck moves away
-  timeline.to(truck, {
-    x: 500,
-    opacity: 0,
-    duration: 0.8,
-    ease: "power2.in"
+  // Small settling movement
+
+  tl.to(parcel, {
+    y: sceneHeight * 0.60 + 100,
+    rotation: 0,
+    duration: 0.18,
+    ease: "power1.out"
   });
 
-  // 8. Delivered reveal
-  timeline.set(finalMessage, {
+  // 6. Truck drives away
+
+  tl.to(truck, {
+    x: sceneWidth + 250,
+    opacity: 0,
+    duration: 1.5,
+    ease: "power2.in"
+  }, "+=0.25");
+
+  // 7. Delivered appears
+
+  tl.set(finalMessage, {
     visibility: "visible"
   });
 
-  timeline.to(finalMessage, {
+  tl.to(finalMessage, {
     opacity: 1,
-    clipPath: "inset(0 0% 0 0)",
-    duration: 2,
-    ease: "power2.out"
+    duration: 0.4
   });
+
+  // Letter reveal
+
+  tl.to(deliveredText, {
+    clipPath: "inset(0 0% 0 0)",
+    duration: 2.2,
+    ease: "power1.inOut"
+  });
+
+  // Date appears underneath
+
+  tl.to(dateText, {
+    opacity: 1,
+    y: 0,
+    duration: 1,
+    ease: "power2.out"
+  }, "-=0.5");
 
 });
